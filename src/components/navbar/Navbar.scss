@@ -1,0 +1,35 @@
+@use "../../styles/variables.scss";
+
+.navbar {
+  font-family: variables.$primary-font;
+
+  .nav-link {
+    color: #000;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #555;
+    }
+
+    &.text-muted {
+      color: #8a8a8a !important;
+    }
+  }
+
+  .search-box {
+    border-bottom: 1px solid #000;
+    input {
+      font-size: 0.9rem;
+      background: transparent;
+      color: #000;
+      &:focus {
+        box-shadow: none;
+      }
+    }
+  }
+
+  .fw-bold {
+    font-weight: 600 !important;
+  }
+}

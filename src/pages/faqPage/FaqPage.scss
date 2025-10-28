@@ -1,0 +1,125 @@
+// ===================================
+// 🎨 FAQ PAGE STYLING
+// ===================================
+$primary-color: #000;
+$text-light: #555;
+$border-light: #ddd;
+$accent: #007bff;
+
+.faq-page {
+  background: #fff;
+  padding: 4rem 1.5rem;
+  font-family: "Poppins", sans-serif;
+  color: $primary-color;
+
+  .faq-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .faq-subtitle {
+    font-size: 1.1rem;
+    color: $text-light;
+  }
+
+  .search-bar {
+    input {
+      border: none;
+      border-bottom: 1px solid $primary-color;
+      border-radius: 0;
+      outline: none;
+      box-shadow: none;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+
+      &:focus {
+        border-color: $accent;
+      }
+    }
+  }
+
+  .faq-tabs {
+    display: flex;
+    gap: 1.5rem;
+    border-bottom: 1px solid $border-light;
+    margin-bottom: 2rem;
+
+    button {
+      background: none;
+      border: none;
+      padding: 0.5rem 0;
+      font-weight: 500;
+      color: $text-light;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+
+      &.active {
+        color: $accent;
+        font-weight: 600;
+
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background-color: $accent;
+        }
+      }
+
+      &:hover {
+        color: $accent;
+      }
+    }
+  }
+
+  .faq-accordion {
+    .accordion-item {
+      border: 1px solid $border-light;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .accordion-header {
+        button {
+          font-size: 1rem;
+          font-weight: 600;
+          color: $primary-color;
+          background: white;
+
+          &:focus {
+            box-shadow: none;
+          }
+        }
+      }
+
+      .accordion-body {
+        color: $text-light;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .faq-title {
+      font-size: 2rem;
+    }
+
+    .faq-tabs {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .search-bar {
+      margin-top: 1.5rem;
+    }
+  }
+}

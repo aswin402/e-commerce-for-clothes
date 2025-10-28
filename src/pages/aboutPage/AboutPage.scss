@@ -1,0 +1,145 @@
+// ===================================
+// 🌿 MODERN ABOUT PAGE STYLING
+// ===================================
+$primary-color: #ff6f61;
+$text-color: #333;
+$bg-light: #fafafa;
+$transition: all 0.3s ease;
+
+.about-page {
+  font-family: 'Poppins', sans-serif;
+  color: $text-color;
+
+  // HERO
+  .about-hero {
+    background: linear-gradient(to right, #f8f8f8, #fff);
+    text-align: center;
+    padding: 5rem 1rem;
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+  }
+
+  // STORY
+  .brand-story {
+    padding: 5rem 1rem;
+    background: white;
+
+    .story-img {
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .story-text {
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        line-height: 1.7;
+        color: #555;
+      }
+    }
+  }
+
+  // VALUES
+  .our-values {
+    background-color: $bg-light;
+    text-align: center;
+    padding: 5rem 1rem;
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 3rem;
+    }
+
+    .value-card {
+      border: none;
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: $transition;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      h5 {
+        color: $primary-color;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+        color: #666;
+      }
+    }
+  }
+
+  // CTA
+  .about-cta {
+    background: $primary-color;
+    color: white;
+    text-align: center;
+    padding: 4rem 1rem;
+
+    h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-btn {
+      background: white;
+      color: $primary-color;
+      border: none;
+      border-radius: 30px;
+      padding: 0.7rem 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: $transition;
+
+      &:hover {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+    }
+  }
+}
+
+// ===================================
+// 📱 RESPONSIVE
+// ===================================
+@media (max-width: 768px) {
+  .about-page {
+    .brand-story {
+      text-align: center;
+      .story-img {
+        margin-bottom: 2rem;
+      }
+    }
+
+    .our-values {
+      h2 {
+        font-size: 1.8rem;
+      }
+    }
+  }
+}

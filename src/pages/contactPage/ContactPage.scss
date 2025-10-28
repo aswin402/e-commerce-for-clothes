@@ -1,0 +1,108 @@
+// ===========================
+// 🎨 CONTACT PAGE STYLES
+// ===========================
+$black: #000;
+$gray: #666;
+$border: #ddd;
+$light-gray: #f9f9f9;
+$accent: #e0f4ff;
+
+.contact-section {
+  background: #fff;
+  padding: 4rem 1rem;
+  font-family: "Poppins", sans-serif;
+  color: $black;
+
+  .page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: $gray;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+
+    a {
+      color: $black;
+      text-decoration: underline;
+
+      &:hover {
+        color: $black;
+      }
+    }
+  }
+
+  .contact-form {
+    background: #fff;
+    border: 1px solid $border;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    label {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      border-radius: 6px;
+      font-size: 0.95rem;
+      border: 1px solid $border;
+
+      &:focus {
+        border-color: #99dfff;
+        box-shadow: 0 0 0 2px $accent;
+      }
+    }
+
+    .button-wrap {
+      display: flex;
+      justify-content: center;
+
+      .submit-btn {
+        background: $black;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: 500;
+        padding: 0.75rem 2rem;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: $black;
+        }
+      }
+    }
+  }
+
+  .contact-details {
+    text-align: center;
+    margin-top: 2rem;
+
+    h5 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: $gray;
+      margin: 0.2rem 0;
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: 1.8rem;
+    }
+
+    .contact-form {
+      padding: 1.5rem;
+    }
+  }
+}
