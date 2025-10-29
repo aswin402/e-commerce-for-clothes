@@ -4,6 +4,7 @@ import { getProducts } from "../../api/Api";
 import ProductCard from "../../components/productCard/ProductCard";
 import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
 import AlertMessage from "../../components/alertMessage/AlertMessage";
+import ModernTextLoader from "../../components/loading/Loading";
 
 const HomePage = () => {
   const [products, setProducts] = useState([]);
@@ -35,13 +36,7 @@ const HomePage = () => {
 
 
 // Render loading, error, or product list based on state==============================
-  if (loading)
-    return (
-      <div className="text-center mt-5">
-        <Spinner animation="border" variant="dark" />
-        <p>Loading products...</p>
-      </div>
-    );
+ if (loading) return <ModernTextLoader text="Fetching Products..." />;
 
 
 // Render error message if any=======================================================

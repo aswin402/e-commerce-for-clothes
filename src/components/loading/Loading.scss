@@ -1,0 +1,61 @@
+// ================================
+// 🌈 VARIABLES
+// ================================
+$loader-text-color: #000; // base text color
+$loader-highlight-color: #ffffff; // moving highlight
+$loader-bg: radial-gradient(circle closest-side, $loader-text-color 94%, transparent);
+$loader-font: monospace;
+$loader-size: 30px;
+$loader-speed: 1s;
+
+// ================================
+// 🌈 MIXINS
+// ================================
+@mixin center-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ================================
+// 🌈 MAIN STYLE
+// ================================
+.loading-container{
+
+    @include center-flex;
+    height: 100vh;
+    width: 100vw;
+    .modern-text-loader {
+  @include center-flex;
+  width: fit-content;
+  font-weight: bold;
+  font-family: $loader-font;
+  font-size: $loader-size;
+  letter-spacing: 2px;
+
+  // Background animation setup
+  background: $loader-bg right / calc(200% - 1em) 100%;
+  animation: loaderMove $loader-speed infinite alternate linear;
+
+  // The magic reveal text effect
+  &::before {
+    content: attr(data-text);
+    content: "Loading...";
+    line-height: 1em;
+    color: transparent;
+    background: inherit;
+    background-image: radial-gradient(circle closest-side, $loader-highlight-color 94%, $loader-text-color);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+}
+
+// ================================
+// 🌈 KEYFRAMES
+// ================================
+@keyframes loaderMove {
+  100% {
+    background-position: left;
+  }
+}
