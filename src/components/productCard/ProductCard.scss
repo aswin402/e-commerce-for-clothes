@@ -1,54 +1,108 @@
-@use "../../styles/variables.scss";
+@use "../../styles/variables.scss" as *;
 
-.product-card{
-    
-    .card-body {
+// ================================
+// 🌟 MIXINS
+// ================================
 
-height: 12rem;
+@mixin flex($direction: row, $justify: center, $align: center, $gap: 0) {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between; 
-  flex-grow: 1; 
-  padding: 1rem;
-    
-.card-title{
-  font-family: variables.$secondary-font;
-  color: variables.$dark-color;
-  margin-top: 1rem;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
 }
 
-.underline{
-  width: 40px;
-  height: 1px;
-  background-color: variables.$dark-color;
-  margin: 0 auto;
+@mixin transition($duration: 0.3s, $property: all) {
+  transition: $property $duration ease-in-out;
+}
+
+@mixin underline($width: 50px, $height: 2px, $color: $dark-color) {
+  width: $width;
+  height: $height;
+  background-color: $color;
+  margin: 0.3rem auto 1rem auto;
   border-radius: 2px;
 }
 
+@mixin button-style($bg: $dark-color, $color: $light-color, $hover-bg: $primary-color) {
+  font-family: $primary-font;
+  background-color: $bg;
+  color: $color;
+  border: 1px solid $bg;
+  border-radius: 8px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  @include transition(0.3s);
 
-.card-bottom{
+  &:hover {
+    background-color: $hover-bg;
+    color: $dark-color;
+    border-color: $dark-color;
+  }
+}
 
-  .card-text{
-    font-family: variables.$primary-font;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: variables.$dark-color;
+// ================================
+// 🛍 PRODUCT CARD STYLING
+// ================================
+.product-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $light-bg;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  @include transition(0.4s);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+
+    img {
+      transform: scale(1.05);
+    }
   }
 
-  .btn{
-    font-family: variables.$primary-font;
-    background-color: variables.$dark-color;
-    border: 1px solid variables.$dark-color;
+  img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: $light-bg;
+    @include transition(0.4s);
+  }
 
-    &:hover{
-      background-color: variables.$primary-color;
-      color: variables.$dark-color;
-      border-color: variables.$dark-color;
-      transition: all 0.3s ease-in-out;
+  .card-body {
+    @include flex(column, flex-start, center);
+    height: 12rem;
+    padding: 1rem;
+
+    .card-title {
+      font-family: $secondary-font;
+      font-size: 1rem;
+      color: $dark-color;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
     }
-  }     
 
+    .underline {
+      @include underline(50px, 2px, $dark-color);
+    }
 
-}
-}
+    // Center price and button vertically
+    .card-bottom {
+      @include flex(column, center, center, 0.6rem);
+      margin-top: auto;
+
+      .card-text {
+        font-family: $primary-font;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $dark-color;
+        margin: 0;
+      }
+
+      .btn {
+        @include button-style();
+      }
+    }
+  }
 }

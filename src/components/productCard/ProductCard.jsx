@@ -5,7 +5,7 @@ import "./ProductCard.scss";
 const ProductCard = ({ product }) => (
   <div className="product-card card shadow-sm mb-4">
     <img
-      src={product.images?.[0]}
+      src={product.image}
       className="card-img-top"
       alt={product.title}
     />

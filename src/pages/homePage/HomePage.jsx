@@ -14,7 +14,13 @@ const HomePage = () => {
     const fetchData = async () => {
       try {
         const data = await getProducts();
-        const clothes = data.filter((p) => p.category?.id ===1 );
+
+       //Filter the clothing products only=======================================
+        const clothes = data.filter(
+        (p) => p.category === "men's clothing" || p.category === "women's clothing"
+      );
+
+
         setProducts(clothes);
       } catch (err) {
         console.error("❌ Fetch Error:", err);
